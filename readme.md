@@ -93,4 +93,43 @@ taskkill /F /IM node.exe
 node server.js
 ```
 
+## 不小心把 node_modules 加入 git 追蹤、 要移除
+
+```bash
+git rm -r --cached node_modules
+git commit -m "remove node_modules"
+```
+
 ## swaggerUI 方式 直接查看 api
+
+安裝兩個套件 (終端機輸入以下指令)
+
+```bash
+npm install swagger-ui-express swagger-jsdoc
+```
+
+server.js 加上
+
+```js
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
+
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Student API',
+      version: '1.0.0',
+      description: '學生資料 API 文件',
+    },
+  },
+  apis: ['./server.js'], // 從這支檔案讀取註解
+};
+
+const swaggerSpec = swaggerJsdoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+```
+
+在你的監聽網址 後方加上 /api-docs
+
+http://localhost:3000/api-docs
