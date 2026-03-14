@@ -92,3 +92,5 @@ taskkill /F /IM node.exe
 ```bash
 node server.js
 ```
+
+## swaggerUI 方式 直接查看 api
