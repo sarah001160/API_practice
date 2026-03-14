@@ -70,7 +70,7 @@ app.post('/student', (req, res) => {
   // 防止 req.body 是 undefined
   if (!req.body) {
     return res.json({
-      result: 'fail',
+      result: 'failed',
       message: '請求 body 不得為空',
     });
   }
@@ -80,26 +80,28 @@ app.post('/student', (req, res) => {
   // 檢查必填
   if (!name || !email) {
     return res.status(400).json({
-      result: 'fail',
+      result: 'failed',
       message: '必填 name 、必填 email',
     });
   }
 
   // 檢查格式
   if (typeof name !== 'string') {
-    return res.status(400).json({ result: 'fail', message: 'name 必須是文字' });
+    return res
+      .status(400)
+      .json({ result: 'failed', message: 'name 必須是文字' });
   }
 
   if (typeof age !== 'number' || age < 0) {
     return res
       .status(400)
-      .json({ result: 'fail', message: 'age 必須是正整數' });
+      .json({ result: 'failed', message: 'age 必須是正整數' });
   }
 
   if (typeof score !== 'number' || score < 0 || score > 100) {
     return res
       .status(400)
-      .json({ result: 'fail', message: 'score 必須是 0~100 的數字' });
+      .json({ result: 'failed', message: 'score 必須是 0~100 的數字' });
   }
 
   try {
@@ -116,8 +118,36 @@ app.post('/student', (req, res) => {
   } catch (error) {
     // 新增失敗
     res.status(400).json({
-      result: 'fail',
+      result: 'failed',
       message: error.message,
+    });
+  }
+});
+
+// delete 刪除一筆資料
+app.delete('/student/:id', (req, res) => {
+  const { id } = req.params;
+
+  // 檢查學生是否存在
+  const student = db.prepare('SELECT * FROM student WHERE id = ?').get(id);
+  console.log('student', student);
+  if (!student) {
+    return res.status(400).json({
+      result: 'failed',
+      messages: '找不到此學生',
+    });
+  }
+
+  try {
+    db.prepare('DELETE FROM student WHERE id = ?').run(id);
+    res.status(200).json({
+      result: 'success',
+      messages: '刪除成功',
+    });
+  } catch (error) {
+    res.status(500).json({
+      result: 'failed',
+      messages: 'server error',
     });
   }
 });
