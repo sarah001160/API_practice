@@ -9,27 +9,46 @@
 
 <body>
 	<button onclick="getAll()">get</button>
-	<button>新增資料</button>
+	<button onclick="add()">新增資料</button>
 
+	<div id="row">
+		<p></p>
+	</div>
 
 	<script>
-		function getAll() {
-			const result = fetch('http://localhost:3000/student', {
+		let arr = [];
+		async function getAll() {
+			arr = [];
+			await fetch('http://localhost:3000/student', {
 				method: 'GET',
 				headers: {
 					'Content-Type': 'application/json'
 				}
+			}).then(res => res.json()).then((result) => {
+				arr.push(...result);
 			})
-			console.log('get all students', result)
+			console.log('get all students', arr)
+			// arr.push(...result);
+			let row = document.getElementById('row');
+			row.innerHTML = '';//clear
+
+			for (let i = 0; i < arr.length; i++) {
+				const element = arr[i];
+				row.innerHTML += `<p>${element.name} ${element.age} ${element.score}</p>`;
+			}
 		}
 
 		function add() {
+			console.log('add')
 			const param = {
 				name: 'new',
 				age: 28,
-				score
+				score: 100
 			}
 		}
+
+		getAll();
+
 	</script>
 </body>
 
