@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+
+<body>
+	<button onclick="getAll()">get</button>
+	<button>新增資料</button>
+
+
+	<script>
+		function getAll() {
+			const result = fetch('http://localhost:3000/student', {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json'
+				}
+			})
+			console.log('get all students', result)
+		}
+
+		function add() {
+			const param = {
+				name: 'new',
+				age: 28,
+				score
+			}
+		}
+	</script>
+</body>
+
+</html>
