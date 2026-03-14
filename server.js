@@ -25,7 +25,7 @@ app.post('/student', (req, res) => {
       message: '必填 name 、必填 email',
     });
   }
-  
+
   // 檢查格式
   if (typeof name !== 'string') {
     return res.status(400).json({ result: 'fail', message: 'name 必須是文字' });
@@ -61,6 +61,6 @@ app.post('/student', (req, res) => {
       message: error.message,
     });
   }
-};);
+});
 
 app.listen(3000, () => console.log('Server running on http://localhost:3000'));
